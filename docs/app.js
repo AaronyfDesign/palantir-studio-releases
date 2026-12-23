@@ -2,9 +2,9 @@
   "use strict";
 
   const REPO = "AaronyfDesign/palantir-studio-releases";
-  const DEFAULT_TAG = "v0.1.1-zeta";
-  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-zeta-macOS-arm64.dmg`;
-  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-zeta-Windows-x64-portable.zip`;
+  const DEFAULT_TAG = "v0.1.1-eta";
+  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-eta-macOS-arm64.dmg`;
+  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-eta-Windows-x64-portable.zip`;
   const DEFAULT_SHA_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/SHA256SUMS.txt`;
   const STORAGE_KEY = "palantir_site_lang";
 
@@ -26,10 +26,10 @@
         "Inspired by the Seeing-Stones of Middle-earth, Palantír sees the light in every frame and connects directly to Lightroom Classic, Photoshop, and Nikon NX Studio. Speak the tone—sliders, curves, and layers follow. All RAW processing happens locally.",
       "download.macTitle": "Download for macOS",
       "download.winTitle": "Download for Windows",
-      "download.macFallback": "Apple Silicon · .dmg (29.1 MB)",
+      "download.macFallback": "Apple Silicon · .dmg (29.2 MB)",
       "download.winFallback": "Windows 10/11 x64 · Palantir-Studio.exe (.zip · 42.0 MB)",
       "download.checksums": "SHA-256 checksums ↓",
-      "download.badgeFallback": "v0.1.1-zeta · Public Beta",
+      "download.badgeFallback": "v0.1.1-eta · Public Beta",
       "download.badgeBeta": "Public Beta",
       "download.badgeLatest": "Latest Release",
       "hosts.lr": "Lightroom Classic · Virtual Copies",
@@ -132,10 +132,10 @@
         "承名自中土的真知晶球，帕兰提尔洞见每一帧光影，直接连通 Lightroom Classic、Photoshop 与 Nikon NX Studio。说出想要的影调，滑块、曲线与调整图层即时就位。所有的原片处理都是在本地进行。",
       "download.macTitle": "下载 macOS 版",
       "download.winTitle": "下载 Windows 版",
-      "download.macFallback": "Apple Silicon · .dmg（29.1 MB）",
+      "download.macFallback": "Apple Silicon · .dmg（29.2 MB）",
       "download.winFallback": "Windows 10/11 x64 · 含 Palantir-Studio.exe（42.0 MB）",
       "download.checksums": "下载 SHA-256 校验文件 ↓",
-      "download.badgeFallback": "v0.1.1-zeta · 公开内测",
+      "download.badgeFallback": "v0.1.1-eta · 公开内测",
       "download.badgeBeta": "公开内测",
       "download.badgeLatest": "最新版本",
       "hosts.lr": "Lightroom Classic · 虚拟副本",
@@ -347,12 +347,12 @@
       if (badge) badge.textContent = t("download.badgeFallback");
       if (btnMac) {
         btnMac.href = DEFAULT_MAC_URL;
-        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-zeta-macOS-arm64.dmg");
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-eta-macOS-arm64.dmg");
       }
       if (subMac) subMac.textContent = t("download.macFallback");
       if (btnWin) {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-zeta-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-eta-Windows-x64-portable.zip");
       }
       if (subWin) subWin.textContent = t("download.winFallback");
       if (meta) {
@@ -388,7 +388,7 @@
         subMac.textContent = sizeText ? `${mac.name} · ${sizeText}` : mac.name;
       } else {
         btnMac.href = DEFAULT_MAC_URL;
-        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-zeta-macOS-arm64.dmg");
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-eta-macOS-arm64.dmg");
         subMac.textContent = t("download.macFallback");
       }
     }
@@ -401,7 +401,7 @@
         subWin.textContent = sizeText ? `${win.name} · ${sizeText}` : win.name;
       } else {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-zeta-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-eta-Windows-x64-portable.zip");
         subWin.textContent = t("download.winFallback");
       }
     }
