@@ -13,7 +13,7 @@
    * ------------------------------------------------------------------ */
   const I18N = {
     en: {
-      pageTitle: "Palantír Studio — Just Take the Photo. Leave the Edit to Palantír.",
+      pageTitle: "Palantír Studio — See the Light. Command the Edit.",
       "nav.recipes": "AI Recipes",
       "nav.workbench": "Workbench",
       "nav.capabilities": "Features",
@@ -21,7 +21,7 @@
       "nav.install": "Get Started",
       "nav.faq": "FAQ",
       "nav.download": "Download Beta",
-      "hero.title": 'Just take the photo.<br /><span class="title-accent">Leave the edit to Palantír.</span>',
+      "hero.title": 'See the light.<br /><span class="title-accent">Command the edit.</span>',
       "hero.lead":
         "Inspired by the Seeing-Stones of Middle-earth, Palantír sees the light in every frame and connects directly to Lightroom Classic, Photoshop, and Nikon NX Studio. Speak the tone—sliders, curves, and layers follow. All RAW processing happens locally.",
       "download.macTitle": "Download for macOS",
@@ -94,7 +94,7 @@
       "tier.2.title": "Sanitized Preview",
       "tier.2.desc": "Locally resized ≤1536px sRGB preview with GPS, camera serials, and paths stripped for full visual grading and masking.",
       "install.eyebrow": "GET STARTED",
-      "install.heading": "Three steps. Leave the edit to Palantír.",
+      "install.heading": "Three steps to your first grade.",
       "install.sub": "Public beta is free. Start with a test frame.",
       "install.s1.title": "Install Palantír Studio",
       "install.s1.desc": 'macOS: drag from <code>.dmg</code> into Applications. Windows: unzip and open <code>Palantir-Studio.exe</code>.',
@@ -119,7 +119,7 @@
       "lightbox.close": "Close",
     },
     zh: {
-      pageTitle: "Palantír Studio — 只管拍照片，把后期交给帕兰提尔",
+      pageTitle: "Palantír Studio — 洞见光影，执掌后期",
       "nav.recipes": "智能配方",
       "nav.workbench": "实机界面",
       "nav.capabilities": "核心能力",
@@ -127,7 +127,7 @@
       "nav.install": "快速上手",
       "nav.faq": "常见问题",
       "nav.download": "免费下载",
-      "hero.title": '只管拍照片，<br /><span class="title-accent">把后期交给帕兰提尔。</span>',
+      "hero.title": '洞见光影，<br /><span class="title-accent">执掌后期。</span>',
       "hero.lead":
         "承名自中土的真知晶球，帕兰提尔洞见每一帧光影，直接连通 Lightroom Classic、Photoshop 与 Nikon NX Studio。说出想要的影调，滑块、曲线与调整图层即时就位。所有的原片处理都是在本地进行。",
       "download.macTitle": "下载 macOS 版",
@@ -200,7 +200,7 @@
       "tier.2.title": "脱敏预览精修",
       "tier.2.desc": "本地重编码为 ≤1536px sRGB 小图，彻底剥离 GPS、机身序列号与路径，开启完整视觉调色与蒙版。",
       "install.eyebrow": "即刻启程 · GET STARTED",
-      "install.heading": "三步，把后期交给帕兰提尔。",
+      "install.heading": "三步，唤醒你的暗房。",
       "install.sub": "公开内测免费开放，建议先用测试照片体验。",
       "install.s1.title": "安装桌面端",
       "install.s1.desc": 'macOS 打开 <code>.dmg</code> 拖入「应用程序」；Windows 解压后直接运行 <code>Palantir-Studio.exe</code>。',
