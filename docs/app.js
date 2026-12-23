@@ -2,9 +2,9 @@
   "use strict";
 
   const REPO = "AaronyfDesign/palantir-studio-releases";
-  const DEFAULT_TAG = "v0.1.0";
-  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-macOS-arm64.dmg`;
-  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.0-Windows-x64-portable.zip`;
+  const DEFAULT_TAG = "v0.1.1-delta";
+  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-delta-macOS-arm64.dmg`;
+  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-delta-Windows-x64-portable.zip`;
   const DEFAULT_SHA_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/SHA256SUMS.txt`;
   const STORAGE_KEY = "palantir_site_lang";
 
@@ -29,7 +29,7 @@
       "download.macFallback": "Apple Silicon (M-series) · .dmg (29.1 MB)",
       "download.winFallback": "Windows 10/11 (64-bit) · Portable .zip (43.4 MB)",
       "download.checksums": "Verify download (SHA-256) ↓",
-      "download.badgeFallback": "v0.1.0 · Public Beta",
+      "download.badgeFallback": "v0.1.1-delta · Public Beta",
       "download.badgeBeta": "Public Beta",
       "download.badgeLatest": "Latest Release",
       "hosts.lr": "Lightroom Classic · Safe Virtual Copies",
@@ -97,7 +97,7 @@
       "install.heading": "Up and editing in three steps.",
       "install.sub": "Public beta is free—we recommend trying it on a few test photos first.",
       "install.s1.title": "Install Palantír Studio",
-      "install.s1.desc": 'On macOS, open the <code>.dmg</code> and drag the app into Applications. On Windows, unzip the folder and run <code>Start-PalantirStudio.cmd</code>.',
+      "install.s1.desc": 'On macOS, open the <code>.dmg</code> and drag the app into Applications. On Windows, unzip the folder and open <code>Palantir-Studio.exe</code>.',
       "install.s2.title": "Connect your photo app",
       "install.s2.desc": 'Open Settings to install the Lightroom Classic plugin <span class="nowrap-group">(<code>LRDevelopAgent.lrplugin</code>)</span> or Photoshop UXP plugin, then restart Lightroom or Photoshop.',
       "install.s3.title": "Pick a photo and describe the look",
@@ -136,7 +136,7 @@
       "download.macFallback": "Apple M 系列芯片 · .dmg 安装包（29.1 MB）",
       "download.winFallback": "Windows 10/11（64 位）· 解压即用版（43.4 MB）",
       "download.checksums": "文件校验码（SHA-256）↓",
-      "download.badgeFallback": "v0.1.0 · 公开内测",
+      "download.badgeFallback": "v0.1.1-delta · 公开内测",
       "download.badgeBeta": "公开内测",
       "download.badgeLatest": "最新版本",
       "hosts.lr": "Lightroom Classic · 只改虚拟副本，不动原片",
@@ -204,7 +204,7 @@
       "install.heading": "三步连上你的修图软件。",
       "install.sub": "目前公开内测免费体验，建议先拿几张测试照片跑一遍流程。",
       "install.s1.title": "安装软件",
-      "install.s1.desc": 'macOS 打开 <code>.dmg</code> 把图标拖进「应用程序」；Windows 解压后双击运行 <code>Start-PalantirStudio.cmd</code> 就能用。',
+      "install.s1.desc": 'macOS 打开 <code>.dmg</code> 把图标拖进「应用程序」；Windows 解压后双击运行 <code>Palantir-Studio.exe</code> 就能用。',
       "install.s2.title": "关联你的修图软件",
       "install.s2.desc": '打开软件「设置」，一键安装 Lightroom Classic 插件<span class="nowrap-group">（<code>LRDevelopAgent.lrplugin</code>）</span>或 Photoshop 插件，再重启一下修图软件就连通了。',
       "install.s3.title": "选张照片，边聊边修",
@@ -349,12 +349,12 @@
       if (badge) badge.textContent = t("download.badgeFallback");
       if (btnMac) {
         btnMac.href = DEFAULT_MAC_URL;
-        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-macOS-arm64.dmg");
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-delta-macOS-arm64.dmg");
       }
       if (subMac) subMac.textContent = t("download.macFallback");
       if (btnWin) {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.0-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-delta-Windows-x64-portable.zip");
       }
       if (subWin) subWin.textContent = t("download.winFallback");
       if (meta) {
@@ -390,7 +390,7 @@
         subMac.textContent = sizeText ? `${mac.name} · ${sizeText}` : mac.name;
       } else {
         btnMac.href = DEFAULT_MAC_URL;
-        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-macOS-arm64.dmg");
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-delta-macOS-arm64.dmg");
         subMac.textContent = t("download.macFallback");
       }
     }
@@ -403,7 +403,7 @@
         subWin.textContent = sizeText ? `${win.name} · ${sizeText}` : win.name;
       } else {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.0-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-delta-Windows-x64-portable.zip");
         subWin.textContent = t("download.winFallback");
       }
     }
