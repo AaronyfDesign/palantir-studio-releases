@@ -2,9 +2,9 @@
   "use strict";
 
   const REPO = "AaronyfDesign/palantir-studio-releases";
-  const DEFAULT_TAG = "v0.1.1-theta";
-  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-theta-macOS-arm64.dmg`;
-  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-theta-Windows-x64-portable.zip`;
+  const DEFAULT_TAG = "v0.1.1-iota";
+  const DEFAULT_MAC_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-iota-macOS-arm64.dmg`;
+  const DEFAULT_WIN_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/Palantir-Studio-0.1.1-iota-Windows-x64-portable.zip`;
   const DEFAULT_SHA_URL = `https://github.com/${REPO}/releases/download/${DEFAULT_TAG}/SHA256SUMS.txt`;
   const STORAGE_KEY = "palantir_site_lang";
 
@@ -29,7 +29,7 @@
       "download.macFallback": "Apple Silicon · .dmg (29.2 MB)",
       "download.winFallback": "Windows 10/11 x64 · Palantir-Studio.exe (.zip · 42.1 MB)",
       "download.checksums": "SHA-256 checksums ↓",
-      "download.badgeFallback": "v0.1.1-theta · Public Beta",
+      "download.badgeFallback": "v0.1.1-iota · Public Beta",
       "download.badgeBeta": "Public Beta",
       "download.badgeLatest": "Latest Release",
       "hosts.lr": "Lightroom Classic · Virtual Copies",
@@ -135,7 +135,7 @@
       "download.macFallback": "Apple Silicon · .dmg（29.2 MB）",
       "download.winFallback": "Windows 10/11 x64 · 含 Palantir-Studio.exe（42.1 MB）",
       "download.checksums": "下载 SHA-256 校验文件 ↓",
-      "download.badgeFallback": "v0.1.1-theta · 公开内测",
+      "download.badgeFallback": "v0.1.1-iota · 公开内测",
       "download.badgeBeta": "公开内测",
       "download.badgeLatest": "最新版本",
       "hosts.lr": "Lightroom Classic · 虚拟副本",
@@ -408,12 +408,12 @@
       if (badge) badge.textContent = t("download.badgeFallback");
       if (btnMac) {
         btnMac.href = DEFAULT_MAC_URL;
-        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-theta-macOS-arm64.dmg");
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-iota-macOS-arm64.dmg");
       }
       if (subMac) subMac.textContent = t("download.macFallback");
       if (btnWin) {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-theta-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-iota-Windows-x64-portable.zip");
       }
       if (subWin) subWin.textContent = t("download.winFallback");
       if (meta) {
@@ -449,7 +449,7 @@
         subMac.textContent = sizeText ? `${mac.name} · ${sizeText}` : mac.name;
       } else {
         btnMac.href = DEFAULT_MAC_URL;
-        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-theta-macOS-arm64.dmg");
+        btnMac.setAttribute("download", "Palantir-Studio-0.1.1-iota-macOS-arm64.dmg");
         subMac.textContent = t("download.macFallback");
       }
     }
@@ -462,7 +462,7 @@
         subWin.textContent = sizeText ? `${win.name} · ${sizeText}` : win.name;
       } else {
         btnWin.href = DEFAULT_WIN_URL;
-        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-theta-Windows-x64-portable.zip");
+        btnWin.setAttribute("download", "Palantir-Studio-0.1.1-iota-Windows-x64-portable.zip");
         subWin.textContent = t("download.winFallback");
       }
     }
