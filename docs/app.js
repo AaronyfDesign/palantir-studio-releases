@@ -314,24 +314,85 @@
     }
   }
 
-  async function resolveBestRelease() {
-    const latestUrl = `https://api.github.com/repos/${REPO}/releases/latest`;
-    const listUrl = `https://api.github.com/repos/${REPO}/releases?per_page=5`;
+  const GREEK_PRE_ORDER = [
+    "alpha",
+    "beta",
+    "gamma",
+    "delta",
+    "epsilon",
+    "zeta",
+    "eta",
+    "theta",
+    "iota",
+    "kappa",
+    "lambda",
+    "mu",
+    "nu",
+    "xi",
+    "omicron",
+    "pi",
+    "rho",
+    "sigma",
+    "tau",
+    "upsilon",
+    "phi",
+    "chi",
+    "psi",
+    "omega",
+  ];
 
-    const latest = await fetchJsonSafe(latestUrl);
-    if (latest && !latest.draft) {
-      const matched = pickAssets(latest);
-      if (matched.mac || matched.win) {
-        return latest;
+  function parseReleaseTag(tag) {
+    const m = /^v?(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)(?:\.(\d+))?)?$/i.exec(String(tag || "").trim());
+    if (!m) return null;
+    const preName = m[4] ? m[4].toLowerCase() : "";
+    const preRank = !preName
+      ? Number.POSITIVE_INFINITY
+      : GREEK_PRE_ORDER.includes(preName)
+        ? GREEK_PRE_ORDER.indexOf(preName)
+        : -1;
+    return {
+      major: Number(m[1]),
+      minor: Number(m[2]),
+      patch: Number(m[3]),
+      preRank,
+      preName,
+      preNum: m[5] ? Number(m[5]) : 0,
+    };
+  }
+
+  function compareReleasesDesc(a, b) {
+    const va = parseReleaseTag(a && a.tag_name);
+    const vb = parseReleaseTag(b && b.tag_name);
+    if (va && vb) {
+      if (vb.major !== va.major) return vb.major - va.major;
+      if (vb.minor !== va.minor) return vb.minor - va.minor;
+      if (vb.patch !== va.patch) return vb.patch - va.patch;
+      if (vb.preRank !== va.preRank) return vb.preRank - va.preRank;
+      if (vb.preNum !== va.preNum) return vb.preNum - va.preNum;
+    }
+    const ta = Date.parse((a && (a.published_at || a.created_at)) || "") || 0;
+    const tb = Date.parse((b && (b.published_at || b.created_at)) || "") || 0;
+    return tb - ta;
+  }
+
+  async function resolveBestRelease() {
+    const listUrl = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
+    const list = await fetchJsonSafe(listUrl);
+    if (Array.isArray(list)) {
+      const valid = list.filter((item) => item && !item.draft);
+      const withAssets = valid.filter((item) => {
+        const matched = pickAssets(item);
+        return Boolean(matched.mac || matched.win);
+      });
+      const pool = withAssets.length > 0 ? withAssets : valid;
+      if (pool.length > 0) {
+        pool.sort(compareReleasesDesc);
+        return pool[0];
       }
     }
 
-    const list = await fetchJsonSafe(listUrl);
-    if (Array.isArray(list)) {
-      const candidate = list.find((item) => item && !item.draft) || null;
-      if (candidate) return candidate;
-    }
-
+    const latestUrl = `https://api.github.com/repos/${REPO}/releases/latest`;
+    const latest = await fetchJsonSafe(latestUrl);
     return latest && !latest.draft ? latest : null;
   }
 
